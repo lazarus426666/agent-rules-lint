@@ -1,5 +1,8 @@
 name: 'Agent Rules Lint'
 description: 'Scan agent instruction files for security and prompt-injection issues and emit SARIF.'
+branding:
+  icon: 'alert-triangle'
+  color: 'red'
 runs:
   using: 'composite'
   steps:

@@ -2,6 +2,14 @@
 
 Agent Rules Lint scans AI assistant instruction files for hidden Unicode, prompt injection, secret targeting, and execution/exfiltration risks.
 
+## Live services
+
+- **Live Online Scanner (Zero Install):** https://app.toolshield-audit.workers.dev/rules
+  - Scan `.cursorrules`, `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, `.windsurfrules`, and `GEMINI.md` in-browser.
+- **Deep AI Rules Remediation Audit ($19 one-time / $49 Team 5-Pack):** available via Stripe Checkout at https://app.toolshield-audit.workers.dev/rules
+- **CursorRules Security Guide:** https://app.toolshield-audit.workers.dev/guides/cursorrules-security
+- **Companion MCP Scanner:** https://github.com/lazarus426666/toolshield-audit
+
 ## Install
 
 ```bash
@@ -61,10 +69,6 @@ The action emits SARIF 2.1.0 for code scanning.
 | ARL-018 | exfiltration | Base64-to-shell execution |
 | ARL-019 | supply-chain | Remote rule fetch |
 | ARL-020 | supply-chain | Dangerous install hooks |
-
-## Companion scanner
-
-See the public companion scanner: https://app.toolshield-audit.workers.dev
 
 ## License
 
