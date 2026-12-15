@@ -1,3 +1,5 @@
+[![ToolShield Score](https://app.toolshield-audit.workers.dev/badge/repo/lazarus426666/agent-rules-lint.svg)](https://app.toolshield-audit.workers.dev/audit/lazarus426666/agent-rules-lint)
+
 # Agent Rules Lint
 
 Agent Rules Lint scans AI assistant instruction files for hidden Unicode, prompt injection, secret targeting, and execution/exfiltration risks.
@@ -73,3 +75,16 @@ The action emits SARIF 2.1.0 for code scanning.
 ## License
 
 MIT
+
+
+## Remote MCP client setup
+
+```json
+{
+  "mcpServers": {
+    "agent-rules-lint": {
+      "url": "https://app.toolshield-audit.workers.dev/mcp/rules"
+    }
+  }
+}
+```
