@@ -1,0 +1,12 @@
+name: 'Agent Rules Lint'
+description: 'Scan agent instruction files for security and prompt-injection issues and emit SARIF.'
+runs:
+  using: 'composite'
+  steps:
+    - shell: bash
+      run: |
+        node "$GITHUB_ACTION_PATH/bin/cli.mjs" --format sarif --fail-on high > agent-rules-lint.sarif
+        echo "sarif_path=$PWD/agent-rules-lint.sarif" >> "$GITHUB_OUTPUT"
+outputs:
+  sarif_path:
+    description: 'Path to generated SARIF 2.1.0 report'
