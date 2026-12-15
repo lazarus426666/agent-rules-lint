@@ -1,6 +1,6 @@
 {
   "name": "agent-rules-lint",
-  "version": "1.1.0",
+  "version": "1.1.2",
   "description": "Zero-dependency security & prompt-injection linter for AI coding assistant instruction files (.cursorrules, AGENTS.md, CLAUDE.md, .github/copilot-instructions.md, and more).",
   "type": "module",
   "bin": {
@@ -10,36 +10,36 @@
     "test": "node --test tests/*.test.mjs"
   },
   "keywords": [
+    "mcp",
+    "cursorrules",
+    "claude-md",
+    "copilot-instructions",
+    "agents-md",
     "security",
     "linter",
     "prompt-injection",
-    "cursorrules",
-    "agents",
-    "claude",
-    "copilot",
-    "unicode",
-    "bidi",
-    "ai-security",
+    "ai-coding-agent",
     "sarif"
   ],
   "author": "lazarus426666",
   "license": "MIT",
+  "mcpName": "io.github.lazarus426666/agent-rules-lint",
   "repository": {
     "type": "git",
     "url": "https://github.com/lazarus426666/agent-rules-lint.git"
   },
-  "homepage": "https://github.com/lazarus426666/agent-rules-lint#readme",
+  "homepage": "https://app.toolshield-audit.workers.dev/rules",
   "bugs": {
     "url": "https://github.com/lazarus426666/agent-rules-lint/issues"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=18"
   },
   "files": [
-    "src/",
     "bin/",
-    "action.yml",
+    "src/",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "server.json"
   ]
 }
