@@ -4,6 +4,11 @@
 
 Agent Rules Lint scans AI assistant instruction files for hidden Unicode, prompt injection, secret targeting, and execution/exfiltration risks.
 
+Live Web Scanner, Security Directory & Pro CI/CD API:
+https://app.toolshield-audit.workers.dev/rules
+https://app.toolshield-audit.workers.dev/directory
+https://app.toolshield-audit.workers.dev/#pro
+
 ## Quickstart
 
 ```bash
