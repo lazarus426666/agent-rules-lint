@@ -1,4 +1,8 @@
 {
   "$schema": "https://glama.ai/mcp/schemas/server.json",
-  "maintainers": ["lazarus426666"]
+  "maintainers": ["lazarus426666"],
+  "name": "io.github.lazarus426666/agent-rules-lint",
+  "description": "Scan AI assistant instruction files for hidden Unicode, prompt injection, and secret-targeting risks.",
+  "websiteUrl": "https://app.toolshield-audit.workers.dev/rules",
+  "mcpUrl": "https://app.toolshield-audit.workers.dev/mcp/rules"
 }

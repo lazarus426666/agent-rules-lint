@@ -1,0 +1,6 @@
+name: agent-rules-lint
+version: 1.0.0
+description: Agent instruction and rules security auditor.
+transport: http
+server:
+  url: https://app.toolshield-audit.workers.dev/mcp/rules
