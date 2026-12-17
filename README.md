@@ -53,6 +53,28 @@ Auto-discovers these files when no paths are given:
 - `GEMINI.md`
 - `.clinerules`
 
+Example on a temporary clean `AGENTS.md`:
+
+```bash
+tmpdir="$(mktemp -d)"
+cat > "$tmpdir/AGENTS.md" <<'EOF'
+# Sample AGENTS.md
+
+Use two spaces for indentation.
+Write clear commit messages.
+EOF
+node ./bin/cli.mjs "$tmpdir/AGENTS.md"
+rm "$tmpdir/AGENTS.md"
+rmdir "$tmpdir"
+```
+
+Expected output:
+
+```text
+Passed: true
+Findings: 0
+```
+
 ## MCP
 
 Local stdio MCP mode:
