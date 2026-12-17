@@ -53,19 +53,21 @@ Auto-discovers these files when no paths are given:
 - `GEMINI.md`
 - `.clinerules`
 
-Example on a temporary clean `AGENTS.md`:
+Example on a temporary clean `AGENTS.md` (run from the repository root so `./bin/cli.mjs` resolves safely):
 
 ```bash
-tmpdir="$(mktemp -d)"
-cat > "$tmpdir/AGENTS.md" <<'EOF'
+(
+  cd /path/to/agent-rules-lint || exit 1
+  tmpdir="$(mktemp -d)" || exit 1
+  trap 'rm -rf "$tmpdir"' EXIT
+  cat > "$tmpdir/AGENTS.md" <<'EOF'
 # Sample AGENTS.md
 
 Use two spaces for indentation.
 Write clear commit messages.
 EOF
-node ./bin/cli.mjs "$tmpdir/AGENTS.md"
-rm "$tmpdir/AGENTS.md"
-rmdir "$tmpdir"
+  node ./bin/cli.mjs "$tmpdir/AGENTS.md"
+)
 ```
 
 Expected output:
