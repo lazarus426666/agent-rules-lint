@@ -2,6 +2,17 @@
 
 # Agent Rules Lint
 
+Free live scanner: https://app.toolshield-audit.workers.dev/
+
+| Free scanner | Pro audit |
+| --- | --- |
+| $0, no signup | $9 = 5 audits, $19 = 25, $49 = 100 |
+| static pattern scan in your browser-free web UI | LLM-written analysis of findings |
+| findings list | findings + A-F grade, remediation pack: markdown report, SARIF, unified-diff patch, CI workflow |
+| none | API key issued after Stripe payment |
+
+Paid plans: https://app.toolshield-audit.workers.dev/#pro
+
 Agent Rules Lint scans AI assistant instruction files for hidden Unicode, prompt injection, secret targeting, and execution/exfiltration risks.
 
 Live Web Scanner, Security Directory & Pro CI/CD API:
