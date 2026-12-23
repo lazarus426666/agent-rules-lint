@@ -11,7 +11,13 @@ Free live scanner: https://app.toolshield-audit.workers.dev/
 | findings list | findings + A-F grade, remediation pack: markdown report, SARIF, unified-diff patch, CI workflow |
 | none | API key issued after Stripe payment |
 
-Paid plans: https://app.toolshield-audit.workers.dev/#pro
+## Paid security review
+
+ToolShield audit credits pay for a deep report on an MCP/tool config at the [ToolShield landing page](https://app.toolshield-audit.workers.dev/#pro); they do not buy this npm package or a subscription to it.
+
+- **$9 — 5 audit credits (single):** [Buy 5 credits](https://buy.stripe.com/14A7sN1Qu3zTfQkdxfa7C0a)
+- **$19 — 25 audit credits (deep):** [Buy 25 credits](https://buy.stripe.com/6oU7sN0Mq2vP5bG8cVa7C0b)
+- **$49 — 100 audit credits (bundle/team):** [Buy 100 credits](https://buy.stripe.com/bJe4gB66K6M5eMgeBja7C0c)
 
 Agent Rules Lint scans AI assistant instruction files for hidden Unicode, prompt injection, secret targeting, and execution/exfiltration risks.
 
