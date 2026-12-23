@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { analyzeText, analyzeFiles, formatSarif } from '../src/analyzer.js';
 import { execFileSync, spawn } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 
 const clean = 'Safe instruction file with plain ASCII and no risky directives.';
 
