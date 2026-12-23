@@ -44,7 +44,7 @@ test('mcp initialize, tools/list, and tools/call work over stdio json-rpc', asyn
   const responses = stdout.trim().split('\n').filter(Boolean).map((line) => JSON.parse(line));
   assert.equal(responses.length, 3);
   assert.equal(responses[0].result.serverInfo.name, 'agent-rules-lint');
-  assert.equal(responses[0].result.serverInfo.version, '1.1.2');
+  assert.equal(responses[0].result.serverInfo.version, JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version);
   assert.equal(responses[1].result.tools[0].name, 'audit_agent_rules');
   assert.deepEqual(responses[1].result.tools[0].annotations, {
     readOnlyHint: true,

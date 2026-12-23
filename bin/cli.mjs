@@ -3,17 +3,19 @@ import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import process from 'node:process';
 import { analyzeFiles, analyzeText, formatMarkdown, formatSarif, formatText } from '../src/analyzer.js';
 
-const VERSION = '1.1.2';
+const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
 const TOOL_NAME = 'audit_agent_rules';
 const args = process.argv.slice(2);
+const quiet = args.includes('--quiet');
 
+if (args.includes('--quiet') && args.includes('--mcp')) args.splice(args.indexOf('--quiet'), 1);
 if (args.includes('--mcp')) {
   await runMcp();
   process.exit(0);
 }
 
 if (args.includes('--help') || args.includes('-h')) {
-  console.log('Usage: agent-rules-lint [paths...] [--stdin] [--format text|json|markdown|sarif] [--fail-on level] [--mcp]');
+  console.log('Usage: agent-rules-lint [paths...] [--stdin] [--format text|json|markdown|sarif] [--fail-on level] [--quiet] [--mcp]');
   process.exit(0);
 }
 if (args.includes('--version') || args.includes('-v')) {
@@ -36,8 +38,8 @@ const output = format === 'json'
     : format === 'sarif'
       ? formatSarif(report)
       : formatText(report);
-process.stdout.write(output + '\n');
-if (format === 'text') {
+if (!quiet) process.stdout.write(output + '\n');
+if (!quiet && format === 'text') {
   process.stderr.write('See https://app.toolshield-audit.workers.dev/rules for remediation guidance.\n');
   process.stderr.write('Free scanner (no signup): https://app.toolshield-audit.workers.dev/#free-scan — Pro deep audit / CI packs: https://app.toolshield-audit.workers.dev/#pro\n');
 }
@@ -139,7 +141,7 @@ function valueAfter(flag) {
 }
 
 function isFlagOrValue(arg, index) {
-  if (arg === '--stdin' || arg === '--mcp' || arg === '--help' || arg === '-h' || arg === '--version' || arg === '-v') return true;
+  if (arg === '--quiet' || arg === '--stdin' || arg === '--mcp' || arg === '--help' || arg === '-h' || arg === '--version' || arg === '-v') return true;
   if (arg === '--format' || arg === '--fail-on') return true;
   return ['--format', '--fail-on'].includes(args[index - 1]);
 }
