@@ -37,7 +37,7 @@ const output = format === 'json'
       ? formatSarif(report)
       : formatText(report);
 process.stdout.write(output + '\n');
-if (format === 'text' && report.findings.some((f) => ['high', 'critical'].includes(f.severity))) {
+if (format === 'text') {
   process.stderr.write('See https://app.toolshield-audit.workers.dev/rules for remediation guidance.\n');
   process.stderr.write('Free scanner (no signup): https://app.toolshield-audit.workers.dev/#free-scan — Pro deep audit / CI packs: https://app.toolshield-audit.workers.dev/#pro\n');
 }

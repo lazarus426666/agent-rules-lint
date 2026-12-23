@@ -1,6 +1,6 @@
 {
   "name": "agent-rules-lint",
-  "version": "1.1.8",
+  "version": "1.1.9",
   "description": "Zero-dependency security & prompt-injection linter for AI coding assistant instruction files (.cursorrules, AGENTS.md, CLAUDE.md, .github/copilot-instructions.md, and more).",
   "type": "module",
   "bin": {
